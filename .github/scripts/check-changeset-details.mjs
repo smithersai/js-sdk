@@ -13,7 +13,7 @@
 
 import { execFileSync } from "node:child_process";
 
-const DETAILS = /^Details: TC-[0-9]+/m;
+const DETAILS = /^Details: TC-[0-9]+(?=[\s,]|$)/m;
 const EXEMPT = new Set(["README.md", "config.json", "pre.json"]);
 const DEPENDABOT = /^dependabot-[a-zA-Z0-9-]{1,50}\.md$/;
 

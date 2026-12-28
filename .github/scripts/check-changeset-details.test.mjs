@@ -78,7 +78,7 @@ test("a new changeset without a ticket line fails and names the file", (t) => {
 });
 
 test("a malformed ticket line fails", (t) => {
-  for (const line of ["Details: TC-", "Details: ABC-12", "details: TC-12", "  Details: TC-12", "See Details: TC-12"]) {
+  for (const line of ["Details: TC-", "Details: TC-12oops", "Details: TC-12.3", "Details: ABC-12", "details: TC-12", "  Details: TC-12", "See Details: TC-12"]) {
     const repo = prRepository(t);
     const head = repo.commit("feat", { ".changeset/new.md": changeset("Add a thing.", "", line) });
     assert.equal(repo.check(repo.base, head).status, 1, line);
